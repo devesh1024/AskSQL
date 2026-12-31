@@ -10,6 +10,7 @@ import time
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
+from itertools import permutations
 
 SPIDER_DIR = Path(os.environ.get("SPIDER_DIR", "data/spider"))
 DEV_JSON = SPIDER_DIR / "dev.json"
@@ -152,6 +153,30 @@ def categorize_error(msg: str | None) -> str:
 def _norm_val(v):
     return round(v, 6) if isinstance(v, float) else v
 
+MAX_PERM_COLUMNS = 6  # reordering is tried only for result sets with at most this many columns
+
+
+def _rows_match(g: list, p: list, ordered: bool) -> bool:
+    return (g == p) if ordered else (Counter(g) == Counter(p))  # multiset compare
+
+
+def _match_any_column_order(g: list, p: list, ordered: bool) -> bool:
+    """True if some reordering of the predicted columns gives the gold rows.
+
+    Values are never changed, only the column order, so a correct answer
+    returned as (year, avg) still matches gold (avg, year).
+    """
+    if not p:
+        return False
+    ncols = len(p[0])
+    if ncols > MAX_PERM_COLUMNS:
+        return False
+    for perm in permutations(range(ncols)):
+        reordered = [tuple(r[i] for i in perm) for r in p]
+        if _rows_match(g, reordered, ordered):
+            return True
+    return False
+
 
 def execution_match(db_id: str, gold_sql: str, pred_sql: str) -> dict:
     gold = run_query(db_id, gold_sql)
@@ -165,7 +190,7 @@ def execution_match(db_id: str, gold_sql: str, pred_sql: str) -> dict:
     g = [tuple(_norm_val(v) for v in r) for r in gold["rows"]]
     p = [tuple(_norm_val(v) for v in r) for r in pred["rows"]]
     ordered = bool(re.search(r"\border\s+by\b", gold_sql, re.I))
-    match = (g == p) if ordered else (Counter(g) == Counter(p))  # multiset compare
+    match = _rows_match(g, p, ordered) or _match_any_column_order(g, p, ordered)
     return {"match": match, "category": "correct" if match else "wrong_result", "error": None}
 
 
