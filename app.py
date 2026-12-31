@@ -37,7 +37,7 @@ def ask_sql_page() -> None:
     if source == SPIDER and not examples:
         st.info("The Spider sample databases are not available in the web version. "
                 "To use this feature, clone the repository from GitHub and run it on your computer: "
-                "https://github.com/YOUR-USERNAME/ask-sql")
+                "https://github.com/devesh1024/AskSQL")
         return
 
     if source == SPIDER:
