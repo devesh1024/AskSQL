@@ -4,10 +4,9 @@ import pandas as pd
 import streamlit as st
 
 import core
-import dashboard
 import upload
 
-st.set_page_config(page_title="Text-to-SQL and Sales Dashboard", layout="wide")
+st.set_page_config(page_title="Text-to-SQL", layout="wide")
 
 # Copy the key from Streamlit secrets into the environment, if set.
 try:
@@ -100,9 +99,4 @@ def text_to_sql_page() -> None:
             st.error(f"Query was rejected or failed: {res['error']}")
 
 
-# One sidebar, two pages. The dashboard is no longer a separate app.
-pages = st.navigation([
-    st.Page(text_to_sql_page, title="Text-to-SQL", default=True),
-    st.Page(dashboard.render, title="Sales dashboard"),
-])
-pages.run()
+text_to_sql_page()

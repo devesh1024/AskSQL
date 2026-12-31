@@ -1,6 +1,6 @@
-# Text-to-SQL and Sales Dashboard
+# Text-to-SQL
 
-Ask a question in plain English, get SQL back, and see the result. This project also has a small sales analysis and dashboard built on the Superstore dataset.
+Ask a question in plain English, get SQL back, and see the result. 
 
 ## The problem
 
@@ -16,8 +16,6 @@ A few things I cared about while building it:
 - Queries have a time limit and a row limit, so one bad query can't hang the app or dump a huge table.
 - For large schemas, a schema linking step picks only the tables that look relevant to the question, which keeps the prompt smaller.
 - The file contents never go to Gemini. Only the table and column names and your question do.
-
-**Sales analysis and dashboard.** A cleaning and analysis script answers a few business questions (margins by region and category, how discounts affect profit, which sub-categories lose money) and saves charts. A Streamlit dashboard lets you filter by region, category, and date.
 
 **Evaluation.** A script measures how accurate the text-to-SQL system is on a fixed sample of Spider questions, with and without schema linking, and saves the results.
 
@@ -45,8 +43,6 @@ To reproduce: `python evaluate_metrics.py --n 200`. Your numbers may vary slight
 
 ![CSV upload](docs/screenshots/app_upload.png)
 
-![Sales dashboard](docs/screenshots/dashboard.png)
-
 ## Project structure
 
 ```
@@ -54,8 +50,6 @@ app.py                  Text-to-SQL web app (Streamlit)
 core.py                 Schema extraction, SQL safety, prompting, Gemini calls, evaluation
 upload.py               Turns an uploaded CSV or Excel file into a SQLite database
 evaluate_metrics.py     Runs the accuracy evaluation and saves results
-dashboard.py            Sales dashboard (Streamlit)
-analysis/eda.py         Sales cleaning, KPIs, and charts
 prepare_data.py         Copies the Spider files into data/spider
 notebook.ipynb          The original experiments
 data/                   Spider sample data (see Setup)
@@ -89,8 +83,6 @@ The Spider dataset isn't included in this repo because of its license. Download 
 
     python prepare_data.py path/to/spider_data
 
-For the sales dashboard, download a Superstore CSV that includes the columns Order ID, Order Date, Region, Category, Sub-Category, Sales, Profit, and Discount (the version with about 10,000 rows). Save it as `data/superstore.csv`. The app will tell you if any columns are missing.
-
 ### API key
 
 Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add your key:
@@ -110,7 +102,7 @@ Start the app:
 
     streamlit run app.py
 
-Use the sidebar to switch between **Text-to-SQL** (Spider databases or your own CSV or Excel file) and **Sales dashboard**.
+Ask questions in the Text-to-SQL page, using either a Spider database or your own CSV or Excel file.
 
 Accuracy evaluation:
 
@@ -132,4 +124,4 @@ Measuring latency and token cost per question, adding a few-shot example set to 
 
 ## Credits
 
-Spider dataset by Yu et al. (Yale). Superstore sales data from Kaggle.
+Spider dataset by Yu et al. (Yale).
