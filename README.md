@@ -61,7 +61,7 @@ docs/screenshots/       Screenshots used in this README
 You need Python 3.11 or newer and a Gemini API key from Google AI Studio.
 
 ```bash
-git clone <your-repo-url>
+git clone "https://github.com/devesh1024/AskSQL"
 cd text2sql
 python -m venv .venv
 ```
