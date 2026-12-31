@@ -12,7 +12,7 @@ try:
     if "GEMINI_API_KEY" in st.secrets and "GEMINI_API_KEY" not in os.environ:
         os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
 except Exception:
-    pass  
+    pass
 
 @st.cache_data
 def load_examples():
@@ -31,11 +31,14 @@ def ask_sql_page() -> None:
     examples = load_examples()
     db_ids = sorted({ex["db_id"] for ex in examples})
 
-    if examples:
-        source = st.radio("Data source", [SPIDER, UPLOAD], horizontal=True)
-    else:
-        source = UPLOAD
-        st.info("The Spider sample databases aren't included in this deployment. Upload your own CSV or Excel file.")
+    source = st.radio("Data source", [SPIDER, UPLOAD], index=0 if examples else 1,
+                      horizontal=True)
+
+    if source == SPIDER and not examples:
+        st.info("The Spider sample databases are not available in the web version. "
+                "To use this feature, clone the repository from GitHub and run it on your computer: "
+                "https://github.com/YOUR-USERNAME/ask-sql")
+        return
 
     if source == SPIDER:
         db_id = st.selectbox("Database", db_ids)
