@@ -28,8 +28,9 @@ ERROR_CATEGORIES = {"rejected", "syntax_error", "missing_table", "missing_column
 # ---------- Data loading ----------
 
 def load_dev() -> list[dict]:
+    if not DEV_JSON.exists():
+        return []
     return json.loads(DEV_JSON.read_text(encoding="utf-8"))
-
 
 # Databases added at runtime (uploaded CSV/Excel files), keyed by db_id.
 _RUNTIME_DBS: dict[str, Path] = {}

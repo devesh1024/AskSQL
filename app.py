@@ -31,7 +31,11 @@ def ask_sql_page() -> None:
     examples = load_examples()
     db_ids = sorted({ex["db_id"] for ex in examples})
 
-    source = st.radio("Data source", [SPIDER, UPLOAD], horizontal=True)
+    if examples:
+        source = st.radio("Data source", [SPIDER, UPLOAD], horizontal=True)
+    else:
+        source = UPLOAD
+        st.info("The Spider sample databases aren't included in this deployment. Upload your own CSV or Excel file.")
 
     if source == SPIDER:
         db_id = st.selectbox("Database", db_ids)

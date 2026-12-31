@@ -77,11 +77,7 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-### Data
-
-The Spider dataset isn't included in this repo because of its license. Download it from the official Spider site, unzip it somewhere, and run:
-
-    python prepare_data.py path/to/spider_data
+The data/spider/ folder is from the Spider dataset (Yu et al., Yale), licensed CC BY-SA 4.0.
 
 ### API key
 
