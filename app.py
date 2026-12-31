@@ -6,15 +6,13 @@ import streamlit as st
 import core
 import upload
 
-st.set_page_config(page_title="Text-to-SQL", layout="wide")
+st.set_page_config(page_title="Ask-SQL", layout="wide")
 
-# Copy the key from Streamlit secrets into the environment, if set.
 try:
     if "GEMINI_API_KEY" in st.secrets and "GEMINI_API_KEY" not in os.environ:
         os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
 except Exception:
-    pass  # no secrets file locally; the environment variable is used instead
-
+    pass  
 
 @st.cache_data
 def load_examples():
@@ -25,8 +23,8 @@ SPIDER = "Spider sample databases"
 UPLOAD = "Upload my own CSV / Excel"
 
 
-def text_to_sql_page() -> None:
-    st.title("Text-to-SQL")
+def ask_sql_page() -> None:
+    st.title("Ask-SQL")
     st.caption("Read-only execution, a timeout, a row limit, and schema linking. "
                "Generated SQL is shown before its results.")
 
@@ -99,4 +97,4 @@ def text_to_sql_page() -> None:
             st.error(f"Query was rejected or failed: {res['error']}")
 
 
-text_to_sql_page()
+ask_sql_page()

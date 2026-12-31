@@ -1,4 +1,4 @@
-# Text-to-SQL
+# Ask-SQL
 
 Ask a question in plain English, get SQL back, and see the result. 
 
@@ -8,7 +8,7 @@ A lot of useful data sits in databases. To get an answer from it, you usually ne
 
 ## What this project does
 
-**Text-to-SQL.** You type a question like "How many singers are there?" or upload a CSV and ask about it. The app sends the table structure and your question to Gemini, gets a SQL query back, runs it, and shows you both the query and the result. The SQL is always shown first, so you can check it before trusting the answer.
+**Ask-SQL.** You type a question like "How many singers are there?" or upload a CSV and ask about it. The app sends the table structure and your question to Gemini, gets a SQL query back, runs it, and shows you both the query and the result. The SQL is always shown first, so you can check it before trusting the answer.
 
 A few things I cared about while building it:
 
@@ -17,7 +17,7 @@ A few things I cared about while building it:
 - For large schemas, a schema linking step picks only the tables that look relevant to the question, which keeps the prompt smaller.
 - The file contents never go to Gemini. Only the table and column names and your question do.
 
-**Evaluation.** A script measures how accurate the text-to-SQL system is on a fixed sample of Spider questions, with and without schema linking, and saves the results.
+**Evaluation.** A script measures how accurate the Ask-SQL system is on a fixed sample of Spider questions, with and without schema linking, and saves the results.
 
 ## Results
 
@@ -39,14 +39,14 @@ To reproduce: `python evaluate_metrics.py --n 200`. Your numbers may vary slight
 
 ## Screenshots
 
-![Text-to-SQL app](docs/screenshots/app_spider.png)
+![Ask-SQL app](docs/screenshots/app_spider.png)
 
 ![CSV upload](docs/screenshots/app_upload.png)
 
 ## Project structure
 
 ```
-app.py                  Text-to-SQL web app (Streamlit)
+app.py                  Ask-SQL web app (Streamlit)
 core.py                 Schema extraction, SQL safety, prompting, Gemini calls, evaluation
 upload.py               Turns an uploaded CSV or Excel file into a SQLite database
 evaluate_metrics.py     Runs the accuracy evaluation and saves results
@@ -102,7 +102,7 @@ Start the app:
 
     streamlit run app.py
 
-Ask questions in the Text-to-SQL page, using either a Spider database or your own CSV or Excel file.
+Ask questions in the Ask-SQL page, using either a Spider database or your own CSV or Excel file.
 
 Accuracy evaluation:
 

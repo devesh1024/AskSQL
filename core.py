@@ -1,4 +1,4 @@
-"""Text-to-SQL core: schema extraction, safe read-only execution,
+"""Ask-SQL core: schema extraction, safe read-only execution,
 schema linking, Gemini generation, and execution-based evaluation."""
 from __future__ import annotations
 

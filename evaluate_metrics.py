@@ -1,4 +1,4 @@
-"""Measure text-to-SQL accuracy on a fixed sample of Spider dev questions.
+"""Measure Ask-SQL accuracy on a fixed sample of Spider dev questions.
 
 Run from the project root:
     python evaluate_metrics.py --n 200
