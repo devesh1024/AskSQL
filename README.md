@@ -1,4 +1,4 @@
-# Ask-SQL
+# AskSQL
 
 Ask a question in plain English, get SQL back, and see the result. 
 
